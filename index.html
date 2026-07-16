@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(160deg, #0d1b2a 0%, #1a3a52 50%, #0d2a3f 100%);
+      overflow: hidden;
+      color: #fff;
+    }
+
+    /* Animated water ripples */
+    .ripples {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(99, 210, 255, 0.15);
+      animation: ripple-out 6s ease-out infinite;
+    }
+    .ripple:nth-child(1) { width: 300px; height: 300px; top: 50%; left: 50%; margin: -150px 0 0 -150px; animation-delay: 0s; }
+    .ripple:nth-child(2) { width: 500px; height: 500px; top: 50%; left: 50%; margin: -250px 0 0 -250px; animation-delay: 1.5s; }
+    .ripple:nth-child(3) { width: 700px; height: 700px; top: 50%; left: 50%; margin: -350px 0 0 -350px; animation-delay: 3s; }
+    .ripple:nth-child(4) { width: 900px; height: 900px; top: 50%; left: 50%; margin: -450px 0 0 -450px; animation-delay: 4.5s; }
+
+    @keyframes ripple-out {
+      0%   { transform: scale(0.3); opacity: 0.6; }
+      100% { transform: scale(1);   opacity: 0; }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(99, 210, 255, 0.5);
+      animation: float-up linear infinite;
+    }
+
+    @keyframes float-up {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Main card */
+    .card {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 64px 72px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(99, 210, 255, 0.2);
+      border-radius: 24px;
+      backdrop-filter: blur(16px);
+      max-width: 480px;
+      width: 90%;
+      animation: fade-in 1.2s ease both;
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .drop {
+      font-size: 64px;
+      display: block;
+      margin-bottom: 24px;
+      animation: bob 3s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #e0f7ff;
+      margin-bottom: 12px;
+    }
+
+    p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: rgba(180, 230, 255, 0.75);
+      line-height: 1.7;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(to right, transparent, rgba(99, 210, 255, 0.6), transparent);
+      margin: 28px auto;
+      border-radius: 2px;
+    }
+
+    .tagline {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(99, 210, 255, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ripples">
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+  </div>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="card">
+    <span class="drop">💧</span>
+    <h1>Hello, Water</h1>
+    <div class="divider"></div>
+    <p>The source of all life. Pure, fluid, and ever-flowing — water covers 71% of our planet and makes up most of who we are.</p>
+    <div class="divider"></div>
+    <span class="tagline">H₂O · Est. 3.8 Billion BCE</span>
+  </div>
+
+  <script>
+    // Spawn floating particles
+    const container = document.getElementById('particles');
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.width = p.style.height = (Math.random() * 4 + 2) + 'px';
+      p.style.animationDuration = (Math.random() * 10 + 8) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      container.appendChild(p);
+    }
+  </script>
+
+</body>
+</html>
